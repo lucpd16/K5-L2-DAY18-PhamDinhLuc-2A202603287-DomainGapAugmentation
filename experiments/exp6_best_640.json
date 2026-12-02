@@ -1,0 +1,29 @@
+{
+  "note": "Kết hợp lọc ảnh ban ngày, FDA + dán vật thể nhỏ, augmentation online + mosaic, đồng thời tăng imgsz lên 640, mở khóa backbone (freeze=0) và train 1000 bước để phát hiện vật nhỏ ở xa.",
+  "real": 4,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 1.0
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 2,
+    "paste_person": 2
+  },
+  "iterations": 1000,
+  "imgsz": 640,
+  "freeze": 0
+}

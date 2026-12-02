@@ -1,0 +1,12 @@
+{
+  "note": "Trộn 200 ảnh mô phỏng ngẫu nhiên vào 30 ảnh thật (chưa lọc, chưa aug) để xem thêm dữ liệu synthetic có giúp tăng AP50 (nhất là lớp person) so với real_only không.",
+  "real": 1,
+  "synth": {
+    "count": 200
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

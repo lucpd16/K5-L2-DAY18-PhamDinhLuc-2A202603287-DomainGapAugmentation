@@ -1,0 +1,15 @@
+{
+  "note": "Lọc 100 ảnh mô phỏng ban ngày trời quang (night=0, rain=0, fog=0) cho khớp điều kiện ảnh thật và lặp ảnh thật 3 lần (90 thật + 100 synth) để giảm domain gap thời tiết.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

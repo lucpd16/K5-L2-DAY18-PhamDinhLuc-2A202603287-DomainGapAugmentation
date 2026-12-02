@@ -1,0 +1,30 @@
+{
+  "note": "Thử augmentation nâng cao offline trên ảnh synth: chuyển phong cách màu FDA từ ảnh train thật, dán thêm car và person cỡ nhỏ kèm làm mờ nhẹ để thu hẹp domain gap.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 1.0
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 2,
+    "paste_person": 2,
+    "blur": 0.8
+  },
+  "iterations": 800,
+  "imgsz": 480,
+  "freeze": 10
+}
