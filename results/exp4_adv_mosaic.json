@@ -1,0 +1,91 @@
+{
+  "name": "exp4_adv_mosaic",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Thêm augmentation nâng cao online (mosaic 1.0, mixup 0.1) trên nền exp3_simple_aug và tăng 800 bước để tăng mật độ vật thể nhỏ, bị che khuất và đủ epoch cho mosaic.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 1.0,
+      "mixup": 0.1
+    },
+    "offline": {},
+    "iterations": 800,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 104,
+  "labels": "38058cdd4758",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 6,
+        "fp": 12,
+        "ap50": 27.3,
+        "recall": 26.1,
+        "precision": 33.3
+      },
+      "car": {
+        "support": 108,
+        "tp": 60,
+        "fp": 10,
+        "ap50": 65.6,
+        "recall": 55.6,
+        "precision": 85.7
+      },
+      "all": {
+        "support": 131,
+        "tp": 66,
+        "fp": 22,
+        "ap50": 46.4,
+        "recall": 50.4,
+        "precision": 75.0
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      }
+    }
+  }
+}

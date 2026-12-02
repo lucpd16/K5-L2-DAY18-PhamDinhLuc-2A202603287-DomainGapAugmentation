@@ -1,0 +1,82 @@
+{
+  "name": "exp2_mix100_day",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Lọc 100 ảnh mô phỏng ban ngày trời quang (night=0, rain=0, fog=0) cho khớp điều kiện ảnh thật và lặp ảnh thật 3 lần (90 thật + 100 synth) để giảm domain gap thời tiết.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 61,
+  "labels": "38058cdd4758",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 6,
+        "fp": 7,
+        "ap50": 23.8,
+        "recall": 26.1,
+        "precision": 46.2
+      },
+      "car": {
+        "support": 108,
+        "tp": 64,
+        "fp": 22,
+        "ap50": 63.7,
+        "recall": 59.3,
+        "precision": 74.4
+      },
+      "all": {
+        "support": 131,
+        "tp": 70,
+        "fp": 29,
+        "ap50": 43.8,
+        "recall": 53.4,
+        "precision": 70.7
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 0,
+        "ap50": 99.7,
+        "recall": 96.2,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 20,
+        "fp": 1,
+        "ap50": 99.6,
+        "recall": 90.9,
+        "precision": 95.2
+      },
+      "all": {
+        "support": 48,
+        "tp": 45,
+        "fp": 1,
+        "ap50": 99.7,
+        "recall": 93.8,
+        "precision": 97.8
+      }
+    }
+  }
+}

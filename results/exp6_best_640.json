@@ -1,0 +1,96 @@
+{
+  "name": "exp6_best_640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp lọc ảnh ban ngày, FDA + dán vật thể nhỏ, augmentation online + mosaic, đồng thời tăng imgsz lên 640, mở khóa backbone (freeze=0) và train 1000 bước để phát hiện vật nhỏ ở xa.",
+    "real": 4,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 1.0
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 2
+    },
+    "iterations": 1000,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 100,
+    "augmented": 100
+  },
+  "device": "0",
+  "train_seconds": 137,
+  "labels": "38058cdd4758",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 6,
+        "fp": 9,
+        "ap50": 27.3,
+        "recall": 26.1,
+        "precision": 40.0
+      },
+      "car": {
+        "support": 108,
+        "tp": 73,
+        "fp": 16,
+        "ap50": 71.6,
+        "recall": 67.6,
+        "precision": 82.0
+      },
+      "all": {
+        "support": 131,
+        "tp": 79,
+        "fp": 25,
+        "ap50": 49.4,
+        "recall": 60.3,
+        "precision": 76.0
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 2,
+        "ap50": 98.7,
+        "recall": 96.2,
+        "precision": 92.6
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 5,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 81.5
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 7,
+        "ap50": 99.2,
+        "recall": 97.9,
+        "precision": 87.0
+      }
+    }
+  }
+}
